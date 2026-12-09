@@ -19,11 +19,12 @@ main{max-width:560px;margin:0 auto}h1{font-size:1.4rem;margin:0 0 4px}.sub{color
 (function(){
 var m=document.getElementById('m'),s=document.getElementById('s');
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hdr(k){var h={'Content-Type':'application/json',apikey:k};if(k.indexOf('sb_')!==0)h.Authorization='Bearer '+k;return h;}
 var secret=decodeURIComponent((location.hash||'').slice(1));
 var cfg=window.CFG||{};
 if(!secret){s.textContent='Ajoute ton secret à la fin de l’adresse, après le symbole #.';return;}
 if(!cfg.url||!cfg.key){s.textContent='Le suivi n’est pas encore configuré (config.js vide).';return;}
-fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/rpc/get_progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+cfg.key},body:JSON.stringify({s:secret})})
+fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/rpc/get_progress',{method:'POST',headers:hdr(cfg.key),body:JSON.stringify({s:secret})})
 .then(function(r){return r.json();}).then(function(rows){
   if(!Array.isArray(rows)||!rows.length){s.textContent='Aucune donnée pour l’instant, ou secret incorrect.';return;}
   s.textContent=rows.length+' appareil'+(rows.length>1?'s':'');

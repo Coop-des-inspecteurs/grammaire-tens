@@ -575,6 +575,7 @@ function devId(){
   }
   return state.dev;
 }
+function hdr(k){var h={'Content-Type':'application/json',apikey:k};if(k.indexOf('sb_')!==0)h.Authorization='Bearer '+k;return h;}
 function sync(){
   try{
     var cfg=window.CFG;if(!cfg||!cfg.url||!cfg.key||typeof fetch!=='function')return;
@@ -583,7 +584,7 @@ function sync(){
     var le=state.lastExam?{score:state.lastExam.score,date:state.lastExam.date,secs:state.lastExam.secs,cat:state.lastExam.cat}:null;
     var data={v:1,points:state.points,days:state.days,last:state.last,sessions:state.sessions,known:known,total:total,names:THEME_NAMES,exams:state.exams,lastExam:le,examPass:EXAM_PASS,examTotal:EXAM_N};
     fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/rpc/save_progress',{method:'POST',keepalive:true,
-      headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+cfg.key},
+      headers:hdr(cfg.key),
       body:JSON.stringify({dev:devId(),data:data})}).catch(function(){});
   }catch(e){}
 }
