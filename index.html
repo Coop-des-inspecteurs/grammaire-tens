@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2459D9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammaire">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>html{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<script src="config.js"></script>
+<title>Grammaire TENS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Une colonne étroite façon appli: en-tête discret, un écran actif à la fois, une action principale par écran. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#16202E; --muted:#566275; --line:#D8DEE8;
+  --accent:#2459D9; --accent-ink:#FFFFFF; --accent-soft:#E6EDFC;
+  --good:#17803D; --good-soft:#E2F4E9; --bad:#C0352B; --bad-soft:#FBE6E4;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141C; --surface:#171E29; --ink:#E8EDF5; --muted:#9AA6B8; --line:#2A3445;
+    --accent:#7FA2FF; --accent-ink:#0F141C; --accent-soft:#1E2A44;
+    --good:#5BD08A; --good-soft:#14301F; --bad:#FF8A80; --bad-soft:#3A1B1A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141C; --surface:#171E29; --ink:#E8EDF5; --muted:#9AA6B8; --line:#2A3445;
+  --accent:#7FA2FF; --accent-ink:#0F141C; --accent-soft:#1E2A44;
+  --good:#5BD08A; --good-soft:#14301F; --bad:#FF8A80; --bad-soft:#3A1B1A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.5;
+  margin:0; padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.stat b{font-weight:700}
+h1{font-family:var(--font-head);font-size:clamp(1.7rem,6vw,2.1rem);line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2.sec{font-family:var(--font-head);font-size:1.05rem;margin:26px 0 10px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stack{display:grid;gap:10px}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:12px 18px;min-height:52px;border:2px solid transparent;cursor:pointer;width:100%}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-visible,.x:focus-visible,.prow:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem;margin:8px 0 16px;font-variant-numeric:tabular-nums}
+.path{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.path li{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.path li.on{border-color:var(--accent)}
+.prow{display:flex;gap:12px;align-items:center;width:100%;padding:11px 14px;font:inherit;color:inherit;background:none;border:0;text-align:left}
+button.prow{cursor:pointer}
+.path .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--line);color:var(--muted)}
+.path li.on .n,.path li.open .n{background:var(--accent);color:var(--accent-ink)}
+.path li.soon{color:var(--muted)}
+.path .tag{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:1.1rem;cursor:pointer}
+.ask{color:var(--muted);margin:0 0 8px;font-size:.95rem}
+.sentence{font-family:var(--font-head);font-size:clamp(1.3rem,5.4vw,1.6rem);line-height:1.35;margin:0 0 20px;font-weight:600}
+.t{color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:1px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;font-size:1.05rem;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px;cursor:pointer;width:100%}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted);font-weight:700}
+@media (hover:hover){.opt:not([disabled]):hover{border-color:var(--accent)}}
+.opt[disabled]{cursor:default}
+.opt.good{border-color:var(--good);background:var(--good-soft)}
+.opt.good .k{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border:1px solid;display:grid;gap:10px}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb h2{font-family:var(--font-head);font-size:1.05rem;margin:0;display:flex;justify-content:space-between;gap:12px}
+.fb.good h2{color:var(--good)} .fb.bad h2{color:var(--bad)}
+.fb p{margin:0}
+.block{padding:14px 0;border-top:1px solid var(--line)}
+.block:first-of-type{border-top:0;padding-top:0}
+.term{font-family:var(--font-head);font-size:1.3rem;font-weight:700;margin:0}
+.rule{margin:4px 0 8px}
+.ex{background:var(--bg);border-radius:10px;padding:8px 12px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--accent-soft);border-radius:8px;padding:1px 10px;font-size:.95rem}
+.tip{color:var(--muted);font-size:.95rem;margin:6px 0 0}
+.dots{display:flex;gap:6px;justify-content:center;margin:16px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent);width:22px;border-radius:6px}
+.navrow{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.score{font-family:var(--font-head);font-size:3.4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.center{text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .pop{animation:pop .25s ease}
+  @keyframes pop{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+}
+
+/* ---------- Examen simulé ---------- */
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.95rem;white-space:nowrap}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.exrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.flag{font:inherit;font-weight:700;background:transparent;border:2px solid var(--line);color:var(--muted);border-radius:12px;padding:6px 12px;min-height:44px;cursor:pointer}
+.flag.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:12px 0}
+.gcell{font:inherit;font-weight:700;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;position:relative;font-variant-numeric:tabular-nums}
+.gcell.ans{background:var(--accent-soft);border-color:var(--accent)}
+.gcell.cur{outline:3px solid var(--accent);outline-offset:2px}
+.gcell.fl::after{content:"⚑";position:absolute;top:1px;right:4px;font-size:.7rem;color:var(--accent)}
+.warn{border:2px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:14px 16px;display:grid;gap:10px;margin:14px 0}
+.catrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin:10px 0}
+.catrow .bar{grid-column:1/-1}
+.verdict{display:inline-block;font-weight:700;border-radius:999px;padding:4px 16px;margin:8px 0}
+.verdict.pass{background:var(--good-soft);color:var(--good)}
+.verdict.fail{background:var(--bad-soft);color:var(--bad)}
+.corr{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px;margin:10px 0;display:grid;gap:6px}
+.corr.ok{border-left:6px solid var(--good)}
+.corr.ko{border-left:6px solid var(--bad)}
+.corr .sentence{font-size:1.1rem;margin:0}
+.corr p{margin:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tabs .btn{min-height:44px;padding:8px 12px}
+.tabs .btn.primary{background:var(--accent)}
+.hist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;color:var(--muted);font-size:.92rem}
+.hist li{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+</style>
+
+</head><body>
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Questions: formats ---------- */
+function N(b,w,a,ans,opts,why){return {kind:'n',b:b,w:w,a:a,ans:ans,opts:opts,why:why};}
+function W(sent,ask,opts,ans,why){return {kind:'w',sent:sent,ask:ask,opts:opts,ans:ans,why:why,fixed:true};}
+function F(sent,ask,opts,ans,why){return {kind:'f',sent:sent,ask:ask,opts:opts,ans:ans,why:why};}
+
+/* ---------- Thème 1: nature des mots ---------- */
+var T1={
+ desc:'Nom, verbe, adjectif, pronom et les autres.',
+ lesson:[
+ {title:'Le nom et le déterminant',blocks:[
+  {term:'Le nom',rule:'Il nomme une personne, un animal, une chose ou une idée.',sent:'Le <span class="t">chat</span> dort.',chips:['chat','table','liberté','voisin'],tip:'Astuce: devant un nom, on peut mettre « le » ou « la », « un » ou « une ».'},
+  {term:'Le déterminant',rule:'Petit mot placé devant le nom. Il l’accompagne.',sent:'<span class="t">Mes</span> amis arrivent.',chips:['le','la','les','un','une','des','mon','mes','ce','cette']}
+ ]},
+ {title:'L’adjectif et le verbe',blocks:[
+  {term:'L’adjectif',rule:'Il précise le nom et s’accorde avec lui.',sent:'Un chat <span class="t">noir</span>.',chips:['grand','rouge','ancienne','petit'],tip:'Il répond à la question: comment est le nom?'},
+  {term:'Le verbe',rule:'Il dit ce qu’on fait ou ce qu’on est. Il se conjugue.',sent:'Les enfants <span class="t">jouent</span>.',chips:['manger','jouer','être','avoir'],tip:'Test: change le temps. Il joue, il jouait, il jouera.'}
+ ]},
+ {title:'L’adverbe et le pronom',blocks:[
+  {term:'L’adverbe',rule:'Il précise un verbe, un adjectif ou un autre adverbe. Il ne s’accorde pas.',sent:'Il parle <span class="t">doucement</span>.',chips:['vite','très','bien','doucement']},
+  {term:'Le pronom',rule:'Il remplace un nom ou désigne une personne (je, tu, nous).',sent:'<span class="t">Elle</span> chante.',chips:['je','tu','il','elle','nous','le','lui'],tip:'Marie chante devient: elle chante.'}
+ ]},
+ {title:'La préposition et la conjonction',blocks:[
+  {term:'La préposition',rule:'Elle relie des mots. Elle ne change jamais.',sent:'Les oiseaux chantent <span class="t">dans</span> le jardin.',chips:['à','de','dans','sur','avec','pour','chez']},
+  {term:'La conjonction de coordination',rule:'Elle relie des mots ou des phrases.',sent:'Je veux partir, <span class="t">mais</span> il pleut.',chips:['mais','ou','et','donc','or','ni','car'],tip:'Pour les retenir: « Mais où est donc Ornicar ».'}
+ ]},
+ {title:'Le piège: un mot, deux natures',blocks:[
+  {term:'« le »',rule:'Devant un nom, c’est un déterminant. Devant un verbe conjugué, c’est un pronom.',sent:'<span class="t">Le</span> livre est ouvert. Marie <span class="t">le</span> regarde.'},
+  {term:'« porte »',rule:'Nom dans « la porte ». Verbe dans « il porte ».',sent:'La <span class="t">porte</span> est fermée. Il <span class="t">porte</span> un chapeau.',tip:'Regarde toujours la phrase, pas seulement le mot.'}
+ ]}
+ ],
+ questions:[
+ N('Le ','chat',' dort sur le divan.','Nom',['Nom','Verbe','Adjectif','Adverbe'],'« Chat » désigne un animal. On peut mettre un déterminant devant: le chat.'),
+ N('','Mes',' amis arrivent demain.','Déterminant',['Pronom','Déterminant','Nom','Adjectif'],'« Mes » se place devant le nom « amis » et l’accompagne. C’est un déterminant.'),
+ N('Elle porte un manteau ','rouge','.','Adjectif',['Nom','Verbe','Adverbe','Adjectif'],'« Rouge » dit comment est le manteau. Un mot qui dit comment est le nom et s’accorde avec lui est un adjectif.'),
+ N('Les enfants ','jouent',' dehors.','Verbe',['Nom','Adjectif','Verbe','Adverbe'],'On peut le conjuguer: il joue, ils jouaient, ils joueront. C’est un verbe.'),
+ N('Il parle ','doucement','.','Adverbe',['Adjectif','Nom','Préposition','Adverbe'],'« Doucement » précise comment il parle, et il ne s’accorde pas. C’est un adverbe.'),
+ N('','Elle',' chante très bien.','Pronom',['Déterminant','Pronom','Nom','Adverbe'],'« Elle » remplace un nom, par exemple Julie. C’est un pronom.'),
+ N('Nous allons ','chez',' Marie.','Préposition',['Adverbe','Conjonction','Pronom','Préposition'],'« Chez » relie « allons » et « Marie », et il ne change jamais. C’est une préposition.'),
+ N('Je veux partir, ','mais',' il pleut.','Conjonction',['Préposition','Adverbe','Conjonction','Pronom'],'« Mais » relie deux phrases. Il fait partie de la liste mais, ou, et, donc, or, ni, car.'),
+ N('Cette ','maison',' est très ancienne.','Nom',['Verbe','Adjectif','Déterminant','Nom'],'« Maison » nomme une chose. « Cette » est le déterminant qui l’accompagne.'),
+ N('Cette maison est très ','ancienne','.','Adjectif',['Adverbe','Adjectif','Nom','Verbe'],'« Ancienne » précise le nom « maison » et s’accorde avec lui. C’est un adjectif.'),
+ N('Cette maison est ','très',' ancienne.','Adverbe',['Adjectif','Déterminant','Adverbe','Pronom'],'« Très » précise l’adjectif « ancienne » et ne s’accorde pas. C’est un adverbe.'),
+ N('','Le',' livre est sur la table.','Déterminant',['Pronom','Déterminant','Nom','Préposition'],'« Le » est devant le nom « livre » et l’accompagne. C’est un déterminant.'),
+ N('Marie ','le',' regarde.','Pronom',['Déterminant','Pronom','Adverbe','Nom'],'Ici, « le » est devant un verbe conjugué et remplace quelqu’un ou quelque chose. C’est un pronom. Un même mot peut changer de nature selon la phrase.'),
+ N('Il ','porte',' un chapeau.','Verbe',['Nom','Verbe','Adjectif','Adverbe'],'On peut dire « il portait »: le mot se conjugue, c’est un verbe. Dans « la porte », ce serait un nom.'),
+ N('Elle vient ','de',' Québec.','Préposition',['Préposition','Conjonction','Déterminant','Adverbe'],'« De » relie « vient » et « Québec », et il ne change jamais. C’est une préposition.'),
+ N('Un ','petit',' chien aboie.','Adjectif',['Nom','Adjectif','Verbe','Pronom'],'« Petit » précise le nom « chien ». C’est un adjectif.'),
+ W('Le garçon lit un livre passionnant.','Quel mot est un verbe?',['garçon','lit','livre','passionnant'],'lit','On peut le conjuguer: il lisait, ils lisent. C’est le verbe de la phrase.'),
+ W('Mon voisin répare rapidement la clôture.','Quel mot est un adverbe?',['voisin','répare','rapidement','clôture'],'rapidement','« Rapidement » précise comment il répare, et il ne s’accorde pas.'),
+ W('Les oiseaux chantent dans le jardin.','Quel mot est une préposition?',['oiseaux','chantent','dans','jardin'],'dans','« Dans » relie « chantent » et « jardin ». Il ne change jamais.'),
+ W('Une grande valise bloque la porte.','Quel mot est un adjectif?',['Une','grande','valise','bloque'],'grande','« Grande » précise le nom « valise » et s’accorde avec lui.')
+ ]
+};
+
+/* ---------- Thème 2: genre et nombre ---------- */
+var T2={
+ desc:'Le féminin et le pluriel des noms et des adjectifs.',
+ lesson:[
+ {title:'Le féminin',blocks:[
+  {term:'La règle de base',rule:'On ajoute un e à la fin du mot.',sent:'un ami devient <span class="t">une amie</span>',chips:['petit → petite','grand → grande','cousin → cousine']},
+  {term:'Les changements fréquents',rule:'Certaines fins de mots se transforment.',sent:'un danseur devient <span class="t">une danseuse</span>',chips:['boulanger → boulangère','danseur → danseuse','acteur → actrice','actif → active','ancien → ancienne','gentil → gentille'],tip:'Dans le doute, vérifie dans le dictionnaire.'}
+ ]},
+ {title:'Le pluriel des noms',blocks:[
+  {term:'La règle de base',rule:'On ajoute un s à la fin du nom.',sent:'un chat devient <span class="t">des chats</span>',chips:['un livre → des livres','une table → des tables']},
+  {term:'Ils ne changent pas',rule:'Un nom qui finit par s, x ou z reste pareil.',sent:'un nez devient <span class="t">des nez</span>',chips:['un fils → des fils','une voix → des voix','un nez → des nez']}
+ ]},
+ {title:'Les pluriels particuliers',blocks:[
+  {term:'-al devient -aux',rule:'Le plus souvent.',sent:'un cheval devient <span class="t">des chevaux</span>',chips:['journal → journaux','animal → animaux'],tip:'Exceptions avec s, par exemple: bal, carnaval, festival, récital.'},
+  {term:'-eau et -eu prennent un x',rule:'La plupart du temps.',sent:'un bateau devient <span class="t">des bateaux</span>',chips:['bateau → bateaux','jeu → jeux'],tip:'Exceptions avec s, par exemple: bleu, pneu.'},
+  {term:'-ou prend un s',rule:'La plupart du temps.',sent:'un trou devient <span class="t">des trous</span>',chips:['trou → trous','clou → clous'],tip:'Sept exceptions avec x: bijou, caillou, chou, genou, hibou, joujou, pou.'}
+ ]},
+ {title:'L’accord de l’adjectif',blocks:[
+  {term:'Il suit le nom',rule:'L’adjectif prend le genre et le nombre du nom qu’il précise.',sent:'des chaussures <span class="t">noires</span>',chips:['un chat noir','une chatte noire','des chats noirs','des chattes noires'],tip:'Trouve le nom, puis demande-toi: masculin ou féminin, singulier ou pluriel?'},
+  {term:'Les adjectifs en -al',rule:'Au masculin pluriel, ils font -aux, sauf quelques exceptions.',sent:'des journaux <span class="t">locaux</span>',chips:['un journal local','des journaux locaux'],tip:'Exceptions avec s, par exemple: banal, fatal, natal, naval.'}
+ ]}
+ ],
+ questions:[
+ F('boulanger','Quel est le féminin de ce mot?',['boulangère','boulangeuse','boulangere','boulangerre'],'boulangère','Les mots en -er font -ère au féminin: boulanger, boulangère.'),
+ F('danseur','Quel est le féminin de ce mot?',['danseure','danseuse','danseresse','danseeuse'],'danseuse','Beaucoup de mots en -eur font -euse au féminin: danseur, danseuse.'),
+ F('acteur','Quel est le féminin de ce mot?',['acteuse','acteure','actrice','actrisse'],'actrice','Beaucoup de mots en -teur font -trice: acteur, actrice, lecteur, lectrice.'),
+ F('actif','Quel est le féminin de ce mot?',['actife','active','activ','actiffe'],'active','Les mots en -if font -ive au féminin: actif, active.'),
+ F('ancien','Quel est le féminin de ce mot?',['anciene','ancienne','ancienn','anciène'],'ancienne','Les mots en -en doublent le n et prennent un e: ancien, ancienne.'),
+ F('gentil','Quel est le féminin de ce mot?',['gentile','gentille','gentilee','gentilé'],'gentille','« Gentil » double le l et prend un e: gentille.'),
+ F('un cheval','Quel est le pluriel?',['des chevals','des chevaux','des chevaus','des chevaulx'],'des chevaux','Les noms en -al font -aux au pluriel: un cheval, des chevaux.'),
+ F('un bateau','Quel est le pluriel?',['des bateaus','des batos','des bateaux','des bateauxs'],'des bateaux','En général, les noms en -eau prennent un x au pluriel: des bateaux.'),
+ F('un nez','Quel est le pluriel?',['des nezs','des nez','des nezes','des nex'],'des nez','Un nom qui finit par s, x ou z ne change pas au pluriel: des nez.'),
+ F('un bijou','Quel est le pluriel?',['des bijous','des bijoux','des bijoues','des bijouxs'],'des bijoux','« Bijou » fait partie des sept noms en -ou qui prennent un x: bijou, caillou, chou, genou, hibou, joujou, pou.'),
+ F('un trou','Quel est le pluriel?',['des troux','des trous','des trouss','des trouz'],'des trous','Les noms en -ou prennent un s au pluriel, sauf sept exceptions: des trous.'),
+ F('un festival','Quel est le pluriel?',['des festivaux','des festivals','des festivales','des festivauxs'],'des festivals','« Festival » est une exception: il prend un s (comme bal, carnaval, récital).'),
+ F('Elle porte des chaussures ____.','Quel mot complète la phrase?',['noir','noire','noirs','noires'],'noires','« Chaussures » est féminin pluriel. L’adjectif s’accorde: noires.'),
+ F('Mes amis sont très ____.','Quel mot complète la phrase?',['gentil','gentille','gentils','gentilles'],'gentils','« Amis » est au masculin pluriel. L’adjectif s’accorde: gentils.'),
+ F('Ses ____ sont grands.','Quel mot complète la phrase?',['frère','frères','frèrs','frèrx'],'frères','« Ses » annonce un pluriel. Le nom prend un s: frères.'),
+ F('Les ____ sont sur la table.','Quel mot complète la phrase?',['journals','journaux','journauxs','journal'],'journaux','« Journal » fait « journaux » au pluriel: -al devient -aux.'),
+ F('Cette actrice est très ____.','Quel mot complète la phrase?',['connu','connue','connus','connues'],'connue','« Actrice » est féminin singulier. L’adjectif prend un e: connue.')
+ ]
+};
+
+/* ---------- Thème 3: fonctions des mots ---------- */
+var T3={
+ desc:'Sujet, complément direct et accord du verbe.',
+ lesson:[
+ {title:'Le sujet',blocks:[
+  {term:'Trouver le sujet',rule:'Le sujet fait l’action ou est dans l’état que dit le verbe. Pose la question « Qui est-ce qui? » ou « Qu’est-ce qui? » devant le verbe.',sent:'<span class="t">Les enfants</span> jouent dans la cour.',chips:['Qui est-ce qui joue? Les enfants','Qu’est-ce qui tombe? La neige'],tip:'Le sujet peut être loin du verbe: « Les enfants de ma voisine jouent. » Le sujet est « enfants », pas « voisine ».'},
+  {term:'Le sujet n’est pas toujours en premier',rule:'Un mot de début de phrase, comme « Hier », n’est pas le sujet.',sent:'Hier, <span class="t">mes amis</span> ont visité le musée.',chips:['Hier','Ce matin','Dans la cour']}
+ ]},
+ {title:'Le complément direct',blocks:[
+  {term:'Le complément direct (COD)',rule:'Il complète le verbe sans petit mot entre les deux. Pose la question « quoi? » ou « qui? » après le verbe.',sent:'Elle lit <span class="t">un roman</span>.',chips:['Elle lit quoi? Un roman','Il aime qui? Sa sœur']},
+  {term:'Ce n’est pas un COD',rule:'Un groupe qui dit où, quand ou comment n’est pas un complément direct. Il est souvent introduit par un petit mot (à, dans, sur, avec...), mais pas toujours (demain).',sent:'Elle lit <span class="t">dans le salon</span>.',chips:['à Laval','demain','avec un ami']}
+ ]},
+ {title:'L’accord du verbe',blocks:[
+  {term:'Le verbe suit son sujet',rule:'Le verbe s’accorde avec le sujet, en personne et en nombre.',sent:'Les <span class="t">enfants</span> de ma voisine <span class="t">jouent</span>.',chips:['je joue','tu joues','il joue','nous jouons','vous jouez','ils jouent'],tip:'Cherche le sujet d’abord. Ne te laisse pas piéger par le mot qui est juste avant le verbe.'},
+  {term:'Plusieurs sujets',rule:'Deux sujets reliés par « et » donnent un verbe au pluriel.',sent:'Marie et Paul <span class="t">arrivent</span>.',chips:['Marie et Paul → ils','Elle et moi → nous','Toi et moi → nous'],tip:'« On » se conjugue comme « il »: on va, on mange.'}
+ ]}
+ ],
+ questions:[
+ F('Les enfants de ma voisine ___ dans la cour.','Choisis le verbe bien accordé.',['joue','jouent','joues','jouons'],'jouent','Le sujet est « enfants » (pluriel), pas « voisine ». Les enfants jouent.'),
+ F('Le chien de mes voisins ___ toute la nuit.','Choisis le verbe bien accordé.',['aboient','aboie','aboies','aboyons'],'aboie','Le sujet est « chien » (singulier). Le chien aboie.'),
+ F('Marie et Paul ___ en retard.','Choisis le verbe bien accordé.',['est','sont','es','êtes'],'sont','Deux sujets reliés par « et » donnent le pluriel: ils sont.'),
+ F('Tu ___ trop vite.','Choisis le verbe bien accordé.',['parle','parles','parlent','parlons'],'parles','Avec « tu », le verbe finit par s: tu parles.'),
+ F('Nous ___ le souper ce soir.','Choisis le verbe bien accordé.',['préparons','préparez','préparent','prépare'],'préparons','Avec « nous », le verbe finit par -ons: nous préparons.'),
+ F('On ___ au parc samedi.','Choisis le verbe bien accordé.',['allons','vont','va','vas'],'va','« On » se conjugue comme « il »: on va.'),
+ F('Les livres que j’ai achetés ___ passionnants.','Choisis le verbe bien accordé.',['est','sont','es','suis'],'sont','Le sujet est « livres » (pluriel): ils sont passionnants.'),
+ F('Elle et moi ___ amies.','Choisis le verbe bien accordé.',['sommes','sont','est','êtes'],'sommes','« Elle et moi » veut dire « nous »: nous sommes.'),
+ F('Les clés de la voiture ___ sur la table.','Choisis le verbe bien accordé.',['est','sont','es','êtes'],'sont','Le sujet est « clés » (pluriel): elles sont.'),
+ F('Mon frère et sa blonde ___ au cinéma.','Choisis le verbe bien accordé.',['va','vont','vas','allons'],'vont','Deux sujets, donc pluriel: ils vont.'),
+ F('Vous ___ gagné la partie.','Choisis le verbe bien accordé.',['avez','ont','as','avons'],'avez','Avec « vous », on a la terminaison -ez: vous avez.'),
+ F('','Dans quelle phrase le verbe est-il mal accordé?',['Les élèves écoutent le prof.','Ma sœur et moi sortons.','Le bruit des voitures me dérangent.','Tu chantes bien.'],'Le bruit des voitures me dérangent.','Le sujet est « bruit » (singulier). Il faut: Le bruit des voitures me dérange.'),
+ F('','Dans quelle phrase le verbe est-il bien accordé?',['Mes cousins arrive demain.','Mes cousins arrivent demain.','Mes cousins arrives demain.','Mes cousins arrivons demain.'],'Mes cousins arrivent demain.','Le sujet « mes cousins » veut dire « ils »: ils arrivent.'),
+ F('','Dans quelle phrase le mot « chat » n’est-il pas le sujet du verbe?',['Le chat dort sur le divan.','Mon chat a faim.','Elle caresse le chat.','Le chat de Julie ronronne.'],'Elle caresse le chat.','Dans « Elle caresse le chat », le sujet est « elle ». « Le chat » est le complément direct.'),
+ F('','Dans quelle phrase y a-t-il un complément direct (COD)?',['Il marche dans la rue.','Elle lit un roman.','Nous partons demain.','Ils habitent à Laval.'],'Elle lit un roman.','Elle lit quoi? Un roman. Les autres groupes ont un petit mot avant ou disent quand.'),
+ F('Léa range ses jouets dans le coffre.','Quel est le complément direct du verbe « range »?',['Léa','ses jouets','dans le coffre','range'],'ses jouets','Léa range quoi? Ses jouets. « Dans le coffre » dit où.'),
+ F('Hier, mes amis ont visité le musée.','Quel groupe est le sujet?',['Hier','mes amis','le musée','ont visité'],'mes amis','Qui est-ce qui a visité? Mes amis. « Hier » dit quand.')
+ ]
+};
+
+/* ---------- Thème 4: verbes et conjugaison ---------- */
+var T4={
+ desc:'Être, avoir, trois groupes, temps simples, impératif et subjonctif.',
+ lesson:[
+ {title:'Être, avoir et les groupes',blocks:[
+  {term:'Être et avoir au présent',rule:'Ce sont les deux verbes les plus importants. Il faut les savoir par cœur.',sent:'Je <span class="t">suis</span> prêt. J’<span class="t">ai</span> faim.',chips:['je suis, tu es, il est','nous sommes, vous êtes, ils sont','j’ai, tu as, il a','nous avons, vous avez, ils ont'],tip:'« Il a » (avoir) s’écrit sans accent. « Il va à la plage » (à avec accent) est une préposition.'},
+  {term:'Les trois groupes',rule:'1er groupe: verbes en -er (manger). 2e groupe: verbes en -ir comme finir (nous finissons). 3e groupe: tous les autres.',sent:'manger, <span class="t">finir</span>, prendre',chips:['1er: parler, chanter','2e: finir, choisir','3e: aller, prendre, faire, dire, voir'],tip:'« Aller » finit par -er, mais il fait partie du 3e groupe.'}
+ ]},
+ {title:'Les temps simples',blocks:[
+  {term:'Le présent (1er groupe)',rule:'Les terminaisons sont e, es, e, ons, ez, ent.',sent:'Je parl<span class="t">e</span>, tu parl<span class="t">es</span>, ils parl<span class="t">ent</span>.',chips:['je mange','nous mangeons','vous mangez'],tip:'Attention: vous faites, vous dites (pas « faisez » ni « disez »).'},
+  {term:'L’imparfait',rule:'Terminaisons: ais, ais, ait, ions, iez, aient.',sent:'Quand j’étais petit, nous <span class="t">allions</span> au parc.',chips:['je mangeais','il mangeait','nous mangions','ils mangeaient']},
+  {term:'Le futur simple',rule:'On part de l’infinitif (ou d’un radical) et on ajoute ai, as, a, ons, ez, ont.',sent:'Demain, je <span class="t">chanterai</span>.',chips:['j’irai','je serai','j’aurai','je ferai']},
+  {term:'Le conditionnel présent',rule:'Même radical que le futur, avec les terminaisons ais, ais, ait, ions, iez, aient. Dans la phrase avec « si » + imparfait, l’autre partie est au conditionnel (jamais « si j’aurais »).',sent:'Si j’avais le temps, je <span class="t">voyagerais</span>.',chips:['je serais','j’irais','je ferais','je pourrais']}
+ ]},
+ {title:'Impératif et subjonctif',blocks:[
+  {term:'L’impératif',rule:'On donne un ordre, sans sujet. Au 1er groupe, « tu » ne prend pas de s.',sent:'<span class="t">Range</span> ta chambre!',chips:['Mange!','Parle plus fort!','Sois gentil.','Aie confiance.','Allons-y!'],tip:'Impératif de être: sois, soyons, soyez. De avoir: aie, ayons, ayez. Va, ouvre et offre n’ont pas de s non plus. Devant « y » et « en », le s revient: vas-y, manges-en.'},
+  {term:'Le subjonctif présent',rule:'On l’emploie après des expressions comme « il faut que ».',sent:'Il faut que tu <span class="t">sois</span> patient.',chips:['que j’aie','que tu sois','qu’il fasse','qu’elle aille','que nous soyons'],tip:'Test: ajoute « Il faut que » devant le verbe.'}
+ ]}
+ ],
+ questions:[
+ F('Tu ___ raison.','Choisis la forme correcte.',['a','as','es','est'],'as','Avoir raison: tu as raison. « As » est le verbe avoir avec « tu ».'),
+ F('Nous ___ fatigués.','Choisis la forme correcte.',['sommes','somme','sont','avons'],'sommes','Être au présent: nous sommes.'),
+ F('Vous ___ la vaisselle.','Choisis la forme correcte.',['faisez','faites','faîtes','faits'],'faites','Faire au présent: vous faites. Il n’y a pas d’accent circonflexe.'),
+ F('Ils ___ au marché chaque samedi.','Choisis la forme correcte.',['allent','vont','vas','vais'],'vont','Aller au présent: ils vont.'),
+ F('','De quel groupe est le verbe « finir »?',['1er groupe','2e groupe','3e groupe','Il n’a pas de groupe'],'2e groupe','Finir se termine par -ir et fait nous finissons: 2e groupe.'),
+ F('','De quel groupe est le verbe « aller »?',['1er groupe','2e groupe','3e groupe','Il n’a pas de groupe'],'3e groupe','Aller se termine par -er, mais il est irrégulier. Il fait partie du 3e groupe.'),
+ F('Je ___ mon travail.','Choisis le verbe « finir » au présent.',['finis','finit','finie','finisse'],'finis','Avec « je », finir fait finis.'),
+ F('Quand j’étais petit, nous ___ souvent au parc.','Choisis la forme correcte (imparfait).',['allions','irons','allons','allaient'],'allions','Imparfait de aller avec « nous »: allions.'),
+ F('Demain, nous ___ beaucoup de neige.','Choisis le verbe « avoir » au futur simple.',['aurons','avons','aurions','avions'],'aurons','Futur de avoir: nous aurons.'),
+ F('Si j’avais le temps, je ___ voyager.','Choisis le conditionnel présent.',['pourrai','pourrais','peux','pouvais'],'pourrais','Après « si » + imparfait, on emploie le conditionnel: je pourrais.'),
+ F('Si tu étudiais, tu ___ ton examen.','Choisis le conditionnel présent.',['réussira','réussirais','réussis','réussissais'],'réussirais','Après « si » + imparfait, on emploie le conditionnel: tu réussirais.'),
+ F('___ ta chambre, s’il te plaît.','Choisis le verbe « ranger » à l’impératif.',['Range','Ranges','Rangé','Rangent'],'Range','À l’impératif, les verbes du 1er groupe n’ont pas de s avec « tu »: Range.'),
+ F('___ gentil avec ta sœur.','Choisis le verbe « être » à l’impératif.',['Sois','Es','Soit','Soyez'],'Sois','Impératif de être avec « tu »: sois.'),
+ F('Il faut que tu ___ patient.','Choisis la forme correcte (subjonctif).',['es','sois','soit','seras'],'sois','Après « il faut que », on emploie le subjonctif: que tu sois.'),
+ F('Il faut que j’___ le temps.','Choisis la forme correcte (subjonctif).',['ai','aie','aurai','avais'],'aie','Subjonctif de avoir: que j’aie.'),
+ F('Il faut qu’elle ___ à l’école.','Choisis la forme correcte (subjonctif).',['va','aille','ira','allait'],'aille','Subjonctif de aller: qu’elle aille.'),
+ F('','Quelle phrase est bien conjuguée?',['Nous mangeons du pain.','Vous disez la vérité.','Ils faisent du bruit.','Tu prendes le bus.'],'Nous mangeons du pain.','Les bonnes formes: vous dites, ils font, tu prends.')
+ ]
+};
+
+/* ---------- Thème 5: participe passé ---------- */
+var T5={
+ desc:'Former et accorder le participe passé.',
+ lesson:[
+ {title:'Former le participe passé',blocks:[
+  {term:'Les verbes réguliers',rule:'1er groupe: -er devient é. 2e groupe: -ir devient i.',sent:'manger → <span class="t">mangé</span>, finir → <span class="t">fini</span>',chips:['parler → parlé','choisir → choisi','chanter → chanté']},
+  {term:'Les verbes du 3e groupe',rule:'Il faut les apprendre. Ils sont souvent irréguliers.',sent:'prendre → <span class="t">pris</span>',chips:['faire → fait','dire → dit','voir → vu','avoir → eu','être → été','venir → venu'],tip:'Astuce: remplace par « prendre » ou « pris ». Si « pris » fonctionne, on écrit -é (j’ai mangé, j’ai pris). Si « prendre » fonctionne, on écrit -er (pour manger, pour prendre).'}
+ ]},
+ {title:'Avec l’auxiliaire être',blocks:[
+  {term:'On accorde avec le sujet',rule:'Avec être, le participe passé s’accorde comme un adjectif avec le sujet.',sent:'Elles sont <span class="t">parties</span>.',chips:['Il est parti.','Elle est partie.','Ils sont partis.','Elles sont parties.'],tip:'Ajoute e pour le féminin, s pour le pluriel.'}
+ ]},
+ {title:'Avec l’auxiliaire avoir',blocks:[
+  {term:'Pas d’accord avec le sujet',rule:'Avec avoir, le participe passé ne s’accorde jamais avec le sujet.',sent:'Elle a <span class="t">mangé</span> une pomme.',chips:['Ils ont chanté.','Elles ont fini.']},
+  {term:'Accord avec le COD placé avant',rule:'Si le complément direct est placé avant le verbe, le participe passé s’accorde avec lui.',sent:'Les pommes que j’ai <span class="t">mangées</span> étaient bonnes.',chips:['Quoi? « que » = les pommes (féminin pluriel)','La lettre qu’il a écrite','Les clés qu’elle a perdues'],tip:'Si le COD est après le verbe, il n’y a pas d’accord: Il a perdu les clés.'}
+ ]}
+ ],
+ questions:[
+ F('','Quel mot est un participe passé?',['manger','mangeant','mangé','mangeons'],'mangé','Mangé est le participe passé du verbe manger.'),
+ F('','Quel est le participe passé du verbe « prendre »?',['prendu','pris','prit','prené'],'pris','Prendre → pris (3e groupe, irrégulier).'),
+ F('','Quel est le participe passé du verbe « faire »?',['fais','fait','faisé','faire'],'fait','Faire → fait.'),
+ F('Elle a ___ un gâteau.','Complète avec le participe passé de « faire ».',['fait','faite','faits','faire'],'fait','Avec avoir, le COD « un gâteau » est après le verbe: pas d’accord.'),
+ F('Elles sont ___ à midi.','Complète avec le participe passé de « arriver ».',['arrivé','arrivée','arrivés','arrivées'],'arrivées','Avec être, on accorde avec le sujet « elles » (féminin pluriel).'),
+ F('Mon frère est ___ tard.','Complète avec le participe passé de « rentrer ».',['rentré','rentrée','rentrés','rentrer'],'rentré','Avec être, on accorde avec « mon frère » (masculin singulier).'),
+ F('Les pommes que j’ai ___ étaient bonnes.','Complète avec le participe passé de « manger ».',['mangé','mangée','mangés','mangées'],'mangées','Le COD « que » (les pommes) est placé avant: féminin pluriel.'),
+ F('Nous avons ___ les films hier.','Complète avec le participe passé de « voir ».',['vu','vue','vus','vues'],'vu','Le COD « les films » est après le verbe: pas d’accord.'),
+ F('La lettre qu’il a ___ est arrivée.','Complète avec le participe passé de « écrire ».',['écrit','écrite','écrits','écrites'],'écrite','Le COD « que » (la lettre) est avant le verbe: féminin singulier.'),
+ F('Ma sœur est ___ au Québec.','Complète avec le participe passé de « naître ».',['né','née','nés','nées'],'née','Avec être, on accorde avec « ma sœur » (féminin).'),
+ F('Ils ont ___ leurs clés.','Complète avec le participe passé de « perdre ».',['perdu','perdus','perdue','perdues'],'perdu','Le COD « leurs clés » est après le verbe: pas d’accord.'),
+ F('Les clés qu’il a ___ sont sur la table.','Complète avec le participe passé de « perdre ».',['perdu','perdue','perdus','perdues'],'perdues','Le COD « que » (les clés) est avant le verbe: féminin pluriel.'),
+ F('Elle est ___ chez le médecin ce matin.','Complète avec le participe passé de « aller ».',['allé','allée','allés','allées'],'allée','Avec être, on accorde avec « elle » (féminin singulier).'),
+ F('','Quel verbe a un participe passé qui finit par -i?',['aimer','choisir','vendre','voir'],'choisir','Choisir → choisi. Aimer → aimé, vendre → vendu, voir → vu.'),
+ F('','Quelle phrase contient un participe passé mal accordé?',['Les enfants sont partis.','Elle a mangée une pomme.','La porte est fermée.','Ils ont chanté.'],'Elle a mangée une pomme.','Avec avoir, le COD « une pomme » est après le verbe: elle a mangé.'),
+ F('','Quelle phrase contient un participe passé bien accordé?',['Les photos que j’ai pris sont belles.','Les photos que j’ai prises sont belles.','Les photos que j’ai prise sont belles.','Les photos que j’ai pri sont belles.'],'Les photos que j’ai prises sont belles.','Le COD « que » (les photos) est avant le verbe: prises.')
+ ]
+};
+
+/* ---------- Thème 6: orthographe d’usage ---------- */
+var T6={
+ desc:'Genre des noms, doubles consonnes et finales en -eil, -euil, -ouil.',
+ lesson:[
+ {title:'Masculin ou féminin?',blocks:[
+  {term:'Des noms qui piègent',rule:'Plusieurs noms qui commencent par une voyelle ou un h muet se trompent facilement de genre. Il faut les apprendre avec « un » ou « une ».',sent:'<span class="t">un</span> orage, <span class="t">une</span> armoire',chips:['un hôpital','un incendie','un éclair','un insecte','un escalier','un évier','une énigme','une espèce','une idée','une autoroute','une horloge','une affaire'],tip:'Quand tu apprends un mot, apprends-le avec son « un » ou son « une ».'}
+ ]},
+ {title:'Les doubles consonnes',blocks:[
+  {term:'Deux lettres pareilles',rule:'Beaucoup de mots ont une consonne doublée. Il faut les mémoriser.',sent:'un a<span class="t">pp</span>artement',chips:['addition','appartement','occasion','occuper','difficile','effort','applaudir','attendre','souffrir','immeuble','accident','ennemi'],tip:'Une famille de mots garde en général la même orthographe: occuper, occupation, occupé.'}
+ ]},
+ {title:'Les finales -eil, -euil, -ouil',blocks:[
+  {term:'Au masculin: pas de e final',rule:'Les noms masculins finissent le plus souvent par -eil, -euil, -ouil, avec un seul l.',tip:'Exceptions en -euille: un portefeuille, un millefeuille, un chèvrefeuille.',sent:'un sol<span class="t">eil</span>, un faut<span class="t">euil</span>',chips:['un soleil','un réveil','un conseil','un sommeil','un orteil','un fauteuil','un écureuil','un fenouil']},
+  {term:'Au féminin: -eille, -euille, -ouille',rule:'Les noms féminins finissent par -ille, avec un e muet (sauf les exceptions masculines ci-dessus).',sent:'une bout<span class="t">eille</span>, une gren<span class="t">ouille</span>',chips:['une abeille','une bouteille','une corbeille','une oreille','une feuille','une grenouille']}
+ ]}
+ ],
+ questions:[
+ F('','Quel mot s’emploie avec « une »?',['incendie','éclair','énigme','insecte'],'énigme','Une énigme. On dit un incendie, un éclair, un insecte.'),
+ F('','Quel mot s’emploie avec « un »?',['affaire','horloge','hôpital','armoire'],'hôpital','Un hôpital. On dit une affaire, une horloge, une armoire.'),
+ F('','Quel mot s’emploie avec « une »?',['ongle','espèce','exemple','équipement'],'espèce','Une espèce. On dit un ongle, un exemple, un équipement.'),
+ F('','Quel mot s’emploie avec « une »?',['autoroute','ascenseur','aéroport','abri'],'autoroute','Une autoroute. On dit un ascenseur, un aéroport, un abri.'),
+ F('','Quel mot est bien orthographié?',['adition','addition','additon','aditon'],'addition','Addition: deux d.'),
+ F('','Quel mot est bien orthographié?',['apartement','appartement','apartment','appartment'],'appartement','Appartement: deux p.'),
+ F('','Quel mot est mal orthographié?',['occasion','ocupation','occuper','accident'],'ocupation','Occupation prend deux c, comme occuper.'),
+ F('','Quel mot est mal orthographié?',['effort','efface','efficace','aplaudir'],'aplaudir','Applaudir prend deux p.'),
+ F('','Quel mot est bien orthographié?',['immeuble','imeuble','immeubble','imméuble'],'immeuble','Immeuble: deux m.'),
+ F('','Quel mot est mal orthographié?',['attention','atendre','attacher','attirer'],'atendre','Attendre prend deux t.'),
+ F('','Quel mot est bien orthographié?',['souffrir','soufrir','souffir','souffrire'],'souffrir','Souffrir: deux f.'),
+ F('','Quel mot est bien orthographié?',['aprendre','apprendre','apprandre','appprendre'],'apprendre','Apprendre: deux p.'),
+ F('Le ___ se lève à l’est.','Choisis le mot bien orthographié.',['soleille','soleil','soleilh','solleil'],'soleil','Soleil est masculin: -eil, sans e final.'),
+ F('Une ___ d’eau.','Choisis le mot bien orthographié.',['bouteil','bouteille','bouteuil','bouteile'],'bouteille','Bouteille est féminin: -eille.'),
+ F('Un ___ confortable.','Choisis le mot bien orthographié.',['fauteuil','fauteille','fauteil','fauteuille'],'fauteuil','Fauteuil est masculin: -euil.'),
+ F('Une ___ dans l’étang.','Choisis le mot bien orthographié.',['grenouil','grenouille','grenouile','grenouill'],'grenouille','Grenouille est féminin: -ouille.'),
+ F('Mon ___ sonne à six heures.','Choisis le mot bien orthographié.',['réveil','réveille','réveuil','réveill'],'réveil','Réveil est un nom masculin: -eil.'),
+ F('','Quel mot est mal orthographié?',['conseil','sommeil','abeil','orteil'],'abeil','Abeille est féminin: -eille.'),
+ F('','Quel mot est bien orthographié?',['écureuil','écureuille','écureil','écuriel'],'écureuil','Écureuil est masculin: -euil.')
+ ]
+};
+
+/* ---------- Thème 7: ponctuation et majuscules ---------- */
+var T7={
+ desc:'Virgule, deux-points, point et majuscules.',
+ lesson:[
+ {title:'La virgule',blocks:[
+  {term:'Quand l’utiliser',rule:'Elle sépare les éléments d’une énumération, isole un mot qu’on interpelle et suit souvent un début de phrase comme « Hier ».',sent:'Il a acheté du pain<span class="t">,</span> du lait et des œufs.',chips:['Marie, viens ici.','Hier, nous avons mangé.','Léo, mon cousin, habite à Gatineau.'],tip:'Avant « et » dans une énumération simple, on ne met pas de virgule.'},
+  {term:'Quand ne pas l’utiliser',rule:'Pas de virgule seule entre le sujet et le verbe, ni entre le verbe et son complément. Un élément ajouté (« mon cousin ») se place entre deux virgules.',sent:'Les enfants jouent dans la cour.',chips:['✕ Les enfants, jouent','✕ Elle demande, si tu viens']}
+ ]},
+ {title:'Les autres signes',blocks:[
+  {term:'Point, ? et !',rule:'Le point termine une phrase. Le ? sert à une vraie question. Le ! marque l’exclamation ou l’ordre.',sent:'Que fais-tu ce soir<span class="t">?</span>',chips:['Je ne sais pas où il est.','Quelle belle journée!'],tip:'Une question indirecte ne prend pas de point d’interrogation: « Je ne sais pas où il est. »'},
+  {term:'Les deux-points',rule:'Ils annoncent une parole rapportée ou une explication. Au Québec, on met une espace insécable avant les deux-points seulement, pas avant ? ! ;.',sent:'Il dit<span class="t"> :</span> « Je viens. »',chips:['Il dit : « Viens! »','Voici la raison : il pleut.']}
+ ]},
+ {title:'Les majuscules',blocks:[
+  {term:'Majuscule',rule:'Au début d’une phrase, pour les noms propres (personnes, villes, pays) et pour les noms d’habitants.',sent:'Les <span class="t">Q</span>uébécois habitent à <span class="t">M</span>ontréal.',chips:['Marie','Québec','Gatineau','un Québécois','une Française']},
+  {term:'Minuscule',rule:'Jours, mois, langues et adjectifs de nationalité s’écrivent sans majuscule.',sent:'Je parle français, lundi, en janvier.',chips:['lundi','janvier','français','anglais','une chanteuse québécoise']}
+ ]}
+ ],
+ questions:[
+ F('','Quelle phrase est mal ponctuée?',['Hier, nous avons mangé au restaurant.','Mon père, ma mère et ma sœur sont là.','Les enfants, jouent dans la cour.','Julie, viens m’aider.'],'Les enfants, jouent dans la cour.','On ne met pas de virgule seule entre le sujet et le verbe.'),
+ F('','Quelle phrase est bien ponctuée?',['Il a acheté, du pain du lait et des œufs.','Il a acheté du pain, du lait et des œufs.','Il a acheté du pain du lait, et des œufs.','Il a acheté du pain du lait et des œufs,.'],'Il a acheté du pain, du lait et des œufs.','Dans une énumération, on sépare les éléments par des virgules. Le dernier est relié par « et ».'),
+ F('','Quelle phrase est mal ponctuée?',['Après le souper, nous irons marcher.','Elle demande, si tu viens.','Paul, mon voisin, est gentil.','Alice, apporte ton sac.'],'Elle demande, si tu viens.','On ne sépare pas le verbe de ce qui le complète: Elle demande si tu viens.'),
+ F('','Quel signe termine une phrase qui pose une question?',['Le point','Le point d’interrogation','Le point d’exclamation','Les deux-points'],'Le point d’interrogation','Une vraie question se termine par un point d’interrogation.'),
+ F('','Quelle phrase est correctement ponctuée?',['Il dit : « Je viens. »','Il dit, : « Je viens. »','Il dit « : Je viens. »','Il : dit « Je viens. »'],'Il dit : « Je viens. »','Les deux-points viennent juste après le verbe, avant la parole rapportée.'),
+ F('','Quelle phrase est mal ponctuée?',['Que fais-tu ce soir?','Je ne sais pas où il est?','Quelle belle journée!','Viens ici!'],'Je ne sais pas où il est?','C’est une question indirecte: elle se termine par un point.'),
+ F('','Quelle phrase est bien ponctuée?',['Marc, Julie et Léa sont arrivés.','Marc Julie, et Léa sont arrivés.','Marc, Julie, et, Léa sont arrivés.','Marc, Julie et, Léa sont arrivés.'],'Marc, Julie et Léa sont arrivés.','Virgule entre les premiers éléments, « et » avant le dernier, sans virgule.'),
+ F('','Quelle phrase est mal ponctuée?',['Léo, mon cousin, habite à Gatineau.','Léo mon cousin, habite à Gatineau.','Léo, viens ici.','Léo habite à Gatineau.'],'Léo mon cousin, habite à Gatineau.','« Mon cousin » est entouré de deux virgules, ou d’aucune. Il manque la première.'),
+ F('','Après un point qui termine une phrase, le mot suivant prend...',['une majuscule','une minuscule','un accent','un trait d’union'],'une majuscule','Une nouvelle phrase commence toujours par une majuscule.'),
+ F('','Quelle phrase est bien écrite?',['Nous habitons à montréal.','Nous habitons à Montréal.','nous habitons à Montréal.','Nous Habitons à Montréal.'],'Nous habitons à Montréal.','Montréal est un nom propre; « habitons » est un verbe commun.'),
+ F('','Quelle phrase est bien écrite?',['Je parle Français et Anglais.','Je parle français et anglais.','Je parle Français et anglais.','je parle français et anglais.'],'Je parle français et anglais.','Les noms de langues s’écrivent sans majuscule.'),
+ F('','Quelle phrase est bien écrite?',['Nous partons Lundi en Janvier.','Nous partons lundi en janvier.','Nous partons Lundi en janvier.','Nous partons lundi en Janvier.'],'Nous partons lundi en janvier.','Les jours et les mois s’écrivent sans majuscule.'),
+ F('','Quelle phrase est bien écrite?',['Les Québécois aiment l’hiver.','Les québécois aiment l’hiver.','Les Québécois Aiment l’hiver.','les Québécois aiment l’hiver.'],'Les Québécois aiment l’hiver.','Un nom d’habitant (Québécois, Français) prend une majuscule.'),
+ F('','Quelle phrase est bien écrite?',['Une chanteuse Québécoise est venue.','Une chanteuse québécoise est venue.','une chanteuse québécoise est venue.','Une Chanteuse québécoise est venue.'],'Une chanteuse québécoise est venue.','Employé comme adjectif, « québécoise » s’écrit sans majuscule.')
+ ]
+};
+
+/* ---------- Thème 8: anglicismes ---------- */
+var T8={
+ desc:'Repérer les anglicismes courants et les remplacer.',
+ lesson:[
+ {title:'Les expressions copiées de l’anglais',blocks:[
+  {term:'Un anglicisme',rule:'C’est un mot ou une expression copiés de l’anglais, alors qu’il existe une bonne façon de le dire en français.',sent:'✕ prendre une marche → <span class="t">faire une promenade</span>',chips:['faire du sens → avoir du sens','appliquer pour un emploi → poser sa candidature','prendre pour acquis → tenir pour acquis','rencontrer ses obligations → respecter ses obligations','Bienvenue! (après merci) → De rien.'],tip:'Pour vérifier un mot, utilise la Banque de dépannage linguistique ou la Vitrine linguistique de l’OQLF.'}
+ ]},
+ {title:'Les mots copiés de l’anglais',blocks:[
+  {term:'À remplacer',rule:'Dans la vie de tous les jours, on entend souvent ces mots. À l’écrit et à l’examen, on choisit le mot français.',sent:'✕ canceller → <span class="t">annuler</span>',chips:['checker → vérifier','un bumper → un pare-chocs','le brake (auto) → le frein','cédulé → prévu','un appointement → un rendez-vous','le fun → amusant','le gaz (auto) → l’essence','une application (demande) → une demande']}
+ ]}
+ ],
+ questions:[
+ F('','Quelle phrase est correctement formulée?',['Je vais prendre une marche.','Je vais faire une promenade.','Je vais prendre une promenade.','Je vais donner une marche.'],'Je vais faire une promenade.','« Prendre une marche » est un calque de l’anglais. On dit faire une promenade.'),
+ F('','Quelle phrase est correctement formulée?',['Ton idée fait du sens.','Ton idée a du sens.','Ton idée prend du sens.','Ton idée donne du sens.'],'Ton idée a du sens.','« Faire du sens » vient de l’anglais. On dit avoir du sens ou être logique.'),
+ F('','Quelle phrase est correctement formulée?',['Il a appliqué pour un emploi.','Il a posé sa candidature à un poste.','Il a fait application pour un poste.','Il a appliqué sur un poste.'],'Il a posé sa candidature à un poste.','« Appliquer pour » est un anglicisme. On dit poser sa candidature.'),
+ F('Je dois ___ mon rendez-vous.','Quel mot remplace l’anglicisme « canceller »?',['annuler','canceler','cancélé','dissoudre'],'annuler','En français, on annule un rendez-vous.'),
+ F('Je dois ___ mon horaire.','Quel mot remplace l’anglicisme « checker »?',['vérifier','chercher','chuter','cacher'],'vérifier','Checker vient de l’anglais. On dit vérifier.'),
+ F('','Dans une auto, quel mot remplace « le bumper »?',['le pare-chocs','le phare','le volant','le coffre'],'le pare-chocs','Bumper est un anglicisme. On dit le pare-chocs.'),
+ F('','Dans une auto, quel mot remplace l’anglicisme « le brake »?',['l’accélérateur','le frein','l’embrayage','le klaxon'],'le frein','« Brake » est un anglicisme. On dit le frein.'),
+ F('','Quelle réponse à « Merci! » est correcte?',['Bienvenue!','De rien!','Beaucoup bienvenu.','Tu es bienvenue.'],'De rien!','« Bienvenue » comme réponse à merci est calqué sur « You’re welcome ». On dit de rien ou il n’y a pas de quoi.'),
+ F('','Quelle phrase est correctement formulée?',['Il a pris pour acquis que je viendrais.','Il a tenu pour acquis que je viendrais.','Il a mis pour acquis que je viendrais.','Il a donné pour acquis que je viendrais.'],'Il a tenu pour acquis que je viendrais.','« Prendre pour acquis » vient de l’anglais. On dit tenir pour acquis.'),
+ F('','Quelle phrase est correctement formulée?',['Mon rendez-vous est cédulé à 15 h.','Mon rendez-vous est prévu à 15 h.','Mon rendez-vous est schedulé à 15 h.','Mon rendez-vous est appointé à 15 h.'],'Mon rendez-vous est prévu à 15 h.','« Cédulé » est un anglicisme. On dit prévu.'),
+ F('','Comment dit-on, sans anglicisme, « un appointement chez le dentiste »?',['un rendez-vous','un apointement','un engagement','un point'],'un rendez-vous','En français, on prend un rendez-vous chez le dentiste.'),
+ F('','Quelle phrase est correctement formulée?',['Je fais le plein de gaz.','Je fais le plein d’essence.','Je fais le plein de gasoline.','Je fais le plein de gaze.'],'Je fais le plein d’essence.','Pour une auto, on dit essence. Le mot « gaz » désigne un autre produit.'),
+ F('','Quelle phrase est correctement formulée?',['Il a rempli une application de prêt.','Il a rempli une demande de prêt.','Il a rempli une aplication de prêt.','Il a rempli une application pour prêt.'],'Il a rempli une demande de prêt.','« Application » au sens de demande vient de l’anglais.'),
+ F('','Comment dire sans anglicisme: « C’était le fun! »',['C’était amusant!','C’était funeste!','C’était fonctionnel!','C’était fonds!'],'C’était amusant!','Emprunt familier. À l’écrit, on préfère amusant ou agréable.'),
+ F('','Quelle phrase est correctement formulée?',['Il a rencontré ses obligations.','Il a respecté ses obligations.','Il a croisé ses obligations.','Il a fait contact avec ses obligations.'],'Il a respecté ses obligations.','« Rencontrer ses obligations » est un calque. On dit respecter, remplir ou satisfaire.')
+ ]
+};
+
+/* ---------- Thème 9: homophones ---------- */
+var T9={
+ desc:'a/à, et/est, on/ont, son/sont, ce/se, ses/ces et les autres.',
+ lesson:[
+ {title:'a, à, et, est, on, ont, son, sont',blocks:[
+  {term:'a ou à?',rule:'« A » est le verbe avoir. Test: remplace par « avait ». « À » est une préposition.',sent:'Il <span class="t">a</span> un vélo. Il va <span class="t">à</span> l’école.',chips:['Il avait un vélo ✓','Il va avait l’école ✕']},
+  {term:'et ou est?',rule:'« Est » est le verbe être. Test: remplace par « était ». « Et » relie deux mots ou deux groupes (et puis).',sent:'Le ciel <span class="t">est</span> bleu <span class="t">et</span> clair.',chips:['Le ciel était bleu ✓']},
+  {term:'on ou ont?',rule:'« Ont » est le verbe avoir. Test: remplace par « avaient ». « On » peut se remplacer par « il » ou « elle ».',sent:'<span class="t">On</span> sait qu’ils <span class="t">ont</span> perdu.',chips:['Ils avaient perdu ✓','Il sait ✓']},
+  {term:'son ou sont?',rule:'« Sont » est le verbe être. Test: remplace par « étaient ». « Son » accompagne un nom.',sent:'Elles <span class="t">sont</span> chez <span class="t">son</span> frère.',chips:['Elles étaient chez... ✓','son frère = le frère de lui']}
+ ]},
+ {title:'ce, se, ces, ses, c’est, s’est, ou, où, la, là, l’a, m’a',blocks:[
+  {term:'ce ou se?',rule:'« Se » accompagne un verbe pronominal (il se lave). « Ce » accompagne un nom (ce matin) ou s’emploie dans « ce qui », « ce que ».',sent:'<span class="t">Ce</span> garçon <span class="t">se</span> lave.',chips:['ce chat','se laver']},
+  {term:'ces ou ses?',rule:'« Ces » montre (ces livres-là). « Ses » est à lui ou à elle (ses livres à lui).',sent:'Léa a perdu <span class="t">ses</span> clés.',chips:['ces maisons','ses amis']},
+  {term:'c’est ou s’est?',rule:'« S’est » = « se » + « est » (il s’est blessé); test: s’était. « C’est » = cela est.',sent:'<span class="t">C’est</span> lui qui <span class="t">s’est</span> blessé.',chips:['c’était ✓','s’était blessé ✓']},
+  {term:'ou ou où?',rule:'« Où » indique un lieu. « Ou » veut dire « ou bien ».',sent:'<span class="t">Où</span> vas-tu? Ici <span class="t">ou</span> là?',chips:['Où est-il?','thé ou café']},
+  {term:'la, là, l’a',rule:'« Là » indique un lieu. « L’a » = « l’avait ». « La » accompagne un nom.',sent:'Elle <span class="t">l’a</span> mis <span class="t">là</span>.',chips:['la table','Elle l’avait mis ✓']},
+  {term:'ma ou m’a?',rule:'« M’a » = « m’avait ». « Ma » accompagne un nom.',sent:'Marie <span class="t">m’a</span> donné <span class="t">ma</span> clé.',chips:['m’avait donné ✓','ma clé']}
+ ]},
+ {title:'leur, ça, quelle, peut, mais',blocks:[
+  {term:'leur ou leurs?',rule:'« Leur » + un seul objet, « leurs » + plusieurs. « Leur » devant un verbe ne prend jamais de s.',sent:'Ils aiment <span class="t">leur</span> maison et <span class="t">leurs</span> amis.',chips:['Je leur parle.']},
+  {term:'ça ou sa?',rule:'« Ça » veut dire « cela ». « Sa » accompagne un nom féminin.',sent:'<span class="t">Ça</span> coûte cher. Elle aime <span class="t">sa</span> robe.',chips:['cela coûte cher ✓','sa robe = la robe d’elle']},
+  {term:'quelle ou qu’elle?',rule:'« Qu’elle » = « que + elle ». « Quelle » accompagne un nom.',sent:'<span class="t">Quelle</span> belle journée! Je crois <span class="t">qu’elle</span> vient.',chips:['quel âge','Je crois qu’il vient ✓']},
+  {term:'peu, peut, peux',rule:'« Peut » et « peux » sont le verbe pouvoir. « Peu » veut dire « pas beaucoup ».',sent:'Il <span class="t">peut</span> venir, tu <span class="t">peux</span> venir. Il pleut <span class="t">peu</span>.',chips:['je peux','il peut','un peu']},
+  {term:'mais ou mes?',rule:'« Mais » oppose deux idées. « Mes » est à moi (mes clés).',sent:'Il est gentil, <span class="t">mais</span> timide. <span class="t">Mes</span> amis arrivent.',chips:['mais encore','mes parents']}
+ ]}
+ ],
+ questions:[
+ F('Il ___ un nouveau vélo.','Complète avec le bon mot.',['a','à','as','ah'],'a','« Il avait un vélo » fonctionne: c’est le verbe avoir, a.'),
+ F('Nous allons ___ la plage.','Complète avec le bon mot.',['a','à','as','at'],'à','« Nous allons avait la plage » ne fonctionne pas: c’est la préposition à.'),
+ F('Le ciel ___ bleu.','Complète avec le bon mot.',['et','est','es','ai'],'est','« Le ciel était bleu » fonctionne: c’est le verbe être, est.'),
+ F('Paul ___ Marie sont amis.','Complète avec le bon mot.',['et','est','es','ai'],'et','« Et » relie deux noms. « Paul était Marie » n’a pas de sens.'),
+ F('Ils ___ perdu leurs clés.','Complète avec le bon mot.',['on','ont','son','sont'],'ont','« Ils avaient perdu » fonctionne: c’est le verbe avoir, ont.'),
+ F('___ va au cinéma ce soir.','Complète avec le bon mot.',['On','Ont','Son','Sont'],'On','« On » peut se remplacer par « il »: il va au cinéma.'),
+ F('Elles ___ très gentilles.','Complète avec le bon mot.',['son','sont','sons','sonts'],'sont','« Elles étaient très gentilles » fonctionne: c’est le verbe être, sont.'),
+ F('Marc cherche ___ chapeau.','Complète avec le bon mot.',['son','sont','sons','sonne'],'son','« Son » accompagne le nom chapeau.'),
+ F('Il ___ lave les mains.','Complète avec le bon mot.',['ce','se','ceux','ses'],'se','C’est un verbe pronominal: il se lave.'),
+ F('___ matin, il fait froid.','Complète avec le bon mot.',['Ce','Se','Ses','C’est'],'Ce','« Ce » accompagne le nom matin.'),
+ F('Léa a perdu ___ clés.','Complète avec le bon mot.',['ces','ses','c’est','s’est'],'ses','Les clés de Léa: « ses », c’est à elle.'),
+ F('Il ___ blessé en jouant.','Complète avec le bon mot.',['c’est','s’est','ses','ces'],'s’est','« Il s’était blessé » fonctionne: s’est.'),
+ F('___ une belle journée.','Complète avec le bon mot.',['C’est','S’est','Ces','Ses'],'C’est','« C’est » veut dire « cela est ».'),
+ F('Tu viens ___ tu restes?','Complète avec le bon mot.',['ou','où','hou','oû'],'ou','« Ou » veut dire « ou bien »: tu viens ou bien tu restes.'),
+ F('___ vas-tu?','Complète avec le bon mot.',['Ou','Où','Hou','Ouh'],'Où','« Où » indique un lieu, ici une question de lieu.'),
+ F('Elle ___ vu hier.','Complète avec le bon mot.',['la','là','l’a','las'],'l’a','« Elle l’avait vu » fonctionne: l’a.'),
+ F('Pose le sac ___.','Complète avec le bon mot.',['la','là','l’a','las'],'là','« Là » indique un lieu.'),
+ F('Marie ___ donné un cadeau.','Complète avec le bon mot.',['ma','m’a','mas','m’à'],'m’a','« Marie m’avait donné » fonctionne: m’a.'),
+ F('Les enfants aiment ___ maison.','Complète avec le bon mot.',['leur','leurs','l’heure','leure'],'leur','Une seule maison: « leur » sans s.'),
+ F('Elles aiment ___ amies.','Complète avec le bon mot.',['leur','leurs','l’heur','leure'],'leurs','Plusieurs amies: « leurs » avec s.'),
+ F('___ coûte cher.','Complète avec le bon mot.',['Ça','Sa','Çà','Ca'],'Ça','« Cela coûte cher » fonctionne: ça.'),
+ F('Julie aime ___ robe.','Complète avec le bon mot.',['ça','sa','çà','s’a'],'sa','« Sa » accompagne le nom féminin robe.'),
+ F('___ belle journée!','Complète avec le bon mot.',['Quel','Quelle','Qu’elle','Quelles'],'Quelle','« Quelle » accompagne le nom féminin journée.'),
+ F('Je crois ___ viendra.','Complète avec le bon mot.',['qu’elle','quelle','quel','qu’el'],'qu’elle','« Je crois qu’il viendra » fonctionne: qu’elle.'),
+ F('Il ___ venir demain.','Complète avec le bon mot.',['peu','peut','peux','peus'],'peut','Verbe pouvoir avec « il »: il peut.'),
+ F('Tu ___ venir quand tu veux.','Complète avec le bon mot.',['peu','peut','peux','peus'],'peux','Verbe pouvoir avec « tu »: tu peux.'),
+ F('Il est gentil, ___ timide.','Complète avec le bon mot.',['mais','mes','met','mets'],'mais','« Mais » oppose deux idées.')
+ ]
+};
+
+var THEME_NAMES=['Nature des mots','Genre et nombre','Fonctions des mots','Verbes et conjugaison','Participe passé','Orthographe d’usage','Ponctuation et majuscules','Anglicismes','Homophones'];
+/* Typographie française: espace insécable avant : ; ? ! et à l’intérieur des guillemets. */
+function fr(v){
+  if(typeof v==='string')return v.replace(/ :/g,' :').replace(/(\S): /g,'$1 : ').replace(/« /g,'« ').replace(/ »/g,' »');
+  if(Array.isArray(v))return v.map(fr);
+  if(v&&typeof v==='object'){var o={};for(var k in v){o[k]=fr(v[k]);}return o;}
+  return v;
+}
+var CONTENT={0:fr(T1),1:fr(T2),2:fr(T3),3:fr(T4),4:fr(T5),5:fr(T6),6:fr(T7),7:fr(T8),8:fr(T9)};
+var TOTAL=10;
+
+/* Examen simulé: même format que l’épreuve de grammaire du TENS (40 questions à choix multiple, 90 minutes, seuil de 60 %). */
+var EXAM_N=40, EXAM_MIN=90, EXAM_PASS=24;
+/* Ordre des sections et nombre de questions par thème (total 40). Estimation d’après la structure du guide: aucun poids officiel n’est publié. */
+var EXAM_PLAN=[[0,2],[5,5],[8,4],[3,8],[1,6],[2,4],[4,5],[6,3],[7,3]];
+
+/* ---------- Données de l’utilisateur (ce téléphone seulement) ---------- */
+var KEY='tens-gram-v1';
+var state={points:0,days:0,last:'',sessions:0,known:{},seen:{},theme:0,exam:null,lastExam:null,exams:[],prevKeys:[],dev:''};
+function load(){
+  try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){
+    for(var k in o){state[k]=o[k];}
+    if(Array.isArray(o.known)){state.known={0:o.known};}
+    if(o.lesson===true){state.seen={0:true};}
+  }}}catch(e){}
+  if(!state.known||typeof state.known!=='object'||Array.isArray(state.known))state.known={};
+  if(!state.seen||typeof state.seen!=='object')state.seen={};
+  if(!Array.isArray(state.exams))state.exams=[];
+  if(!Array.isArray(state.prevKeys))state.prevKeys=[];
+  if(!CONTENT[state.theme])state.theme=0;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function kn(t){if(!Array.isArray(state.known[t]))state.known[t]=[];return state.known[t];}
+function pad(n){return n<10?'0'+n:''+n;}
+function dayStr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function today(){return dayStr(new Date());}
+function yesterday(){var d=new Date();return dayStr(new Date(d.getFullYear(),d.getMonth(),d.getDate()-1));}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function touchDay(){var t=today();if(state.last!==t){state.days=(state.last===yesterday())?state.days+1:1;state.last=t;}}
+function fmtTime(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad(m):m)+':'+pad(x);}
+
+
+/* ---------- Suivi discret (envoi automatique du résumé de progression; désactivé si config.js est vide) ---------- */
+function devId(){
+  if(!state.dev){
+    var u;try{u=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;}catch(e){u=null;}
+    if(!u)u='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);});
+    state.dev=u;save();
+  }
+  return state.dev;
+}
+function sync(){
+  try{
+    var cfg=window.CFG;if(!cfg||!cfg.url||!cfg.key||typeof fetch!=='function')return;
+    var known={},total={};
+    THEME_NAMES.forEach(function(_,t){known[t]=kn(t).length;total[t]=CONTENT[t].questions.length;});
+    var le=state.lastExam?{score:state.lastExam.score,date:state.lastExam.date,secs:state.lastExam.secs,cat:state.lastExam.cat}:null;
+    var data={v:1,points:state.points,days:state.days,last:state.last,sessions:state.sessions,known:known,total:total,names:THEME_NAMES,exams:state.exams,lastExam:le,examPass:EXAM_PASS,examTotal:EXAM_N};
+    fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/rpc/save_progress',{method:'POST',keepalive:true,
+      headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+cfg.key},
+      body:JSON.stringify({dev:devId(),data:data})}).catch(function(){});
+  }catch(e){}
+}
+
+/* ---------- Écrans ---------- */
+var topEl=document.getElementById('top');
+var main=document.getElementById('main');
+var mode='home';
+var S=null;
+var tick=null;
+function cur(){return state.theme;}
+function stopTick(){if(tick){clearInterval(tick);tick=null;}}
+
+function setTop(show){
+  topEl.hidden=!show;
+  if(!show)return;
+  topEl.innerHTML='<div class="brand">Grammaire TENS</div><div class="stats"><span class="stat"><b>'+state.points+'</b> points</span><span class="stat"><b>'+state.days+'</b> '+(state.days>1?'jours de suite':'jour de suite')+'</span></div>';
+}
+
+/* Contenu d’une question (séance ou examen). */
+function askText(q){return q.kind==='n'?'Quelle est la nature du mot souligné?':q.ask;}
+function fillStem(sent,q){
+  sent.textContent='';
+  if(q.kind==='n'){
+    sent.appendChild(document.createTextNode(q.b));
+    var sp=document.createElement('span');sp.className='t';sp.textContent=q.w;sent.appendChild(sp);
+    sent.appendChild(document.createTextNode(q.a));
+  }else{sent.textContent=q.sent||'';}
+  sent.hidden=!(q.kind==='n'||q.sent);
+}
+
+function home(){
+  stopTick(); checkExpired();
+  mode='home'; S=null; setTop(true);
+  var t=cur(),C=CONTENT[t];
+  var known=kn(t).length,total=C.questions.length,pct=Math.round(known/total*100);
+  var first=!state.seen[t];
+  var items=THEME_NAMES.map(function(name,i){
+    var tag=i===t?'En cours':kn(i).length+' / '+CONTENT[i].questions.length;
+    var cls=i===t?'on':'open';
+    var inner='<span class="n">'+(i+1)+'</span><span>'+name+'</span><span class="tag">'+tag+'</span>';
+    return '<li class="'+cls+'"><button class="prow" data-t="'+i+'">'+inner+'</button></li>';
+  }).join('');
+  var ex=state.exam&&!state.exam.done;
+  var best=state.exams.length?Math.max.apply(null,state.exams.map(function(e){return e.score;})):null;
+  var hist=state.exams.slice(-3).reverse().map(function(e){return '<li><span>'+e.date+'</span><span>'+e.score+' / '+EXAM_N+(e.score>=EXAM_PASS?' · réussi':'')+'</span></li>';}).join('');
+  main.innerHTML=
+   '<div class="pop">'+
+   '<h1>Grammaire, une question à la fois</h1>'+
+   '<p class="sub">'+(first?'Commence par la leçon (3 minutes), puis passe aux questions.':'Une séance dure environ 5 minutes.')+'</p>'+
+   '<div class="card stack">'+
+     '<div><strong style="font-family:var(--font-head);font-size:1.25rem">Thème '+(t+1)+'. '+THEME_NAMES[t]+'</strong>'+
+     '<p class="sub" style="margin:2px 0 0">'+C.desc+'</p></div>'+
+     '<div><div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+     '<div class="meta" style="margin-bottom:0"><span>'+known+' sur '+total+' réussies du premier coup</span><span>'+pct+' %</span></div></div>'+
+     (first
+       ? '<button class="btn primary" id="a-lesson">Lire la leçon</button><button class="btn ghost" id="a-quiz">Passer aux questions</button>'
+       : '<button class="btn primary" id="a-quiz">Commencer une séance</button><button class="btn ghost" id="a-lesson">Relire la leçon</button>')+
+   '</div>'+
+   '<h2 class="sec">Le parcours</h2><ol class="path">'+items+'</ol>'+
+   '<h2 class="sec">Examen simulé</h2>'+
+   '<div class="card stack"><div><strong style="font-family:var(--font-head);font-size:1.15rem">Comme le vrai examen</strong>'+
+   '<p class="sub" style="margin:2px 0 0">'+EXAM_N+' questions, '+EXAM_MIN+' minutes, corrigé et noté. Réussite à '+EXAM_PASS+' sur '+EXAM_N+'.</p></div>'+
+   (ex?'<button class="btn primary" id="a-exam">Reprendre l’examen en cours</button>':'<button class="btn primary" id="a-exam">Passer un examen simulé</button>')+
+   (state.lastExam?'<button class="btn ghost" id="a-corr">Revoir la dernière correction</button>':'')+
+   (best!==null?'<ul class="hist" aria-label="Derniers examens">'+hist+'</ul>':'')+
+   '</div></div>';
+  document.getElementById('a-lesson').onclick=function(){lesson(0);};
+  document.getElementById('a-quiz').onclick=startQuiz;
+  document.getElementById('a-exam').onclick=ex?function(){examQuestion(state.exam.pos||0);}:examIntro;
+  var ac=document.getElementById('a-corr');if(ac)ac.onclick=function(){correction(state.lastExam,false,true);};
+  var rows=main.querySelectorAll('button.prow');
+  for(var i=0;i<rows.length;i++){(function(b){b.onclick=function(){state.theme=parseInt(b.getAttribute('data-t'),10);save();home();};})(rows[i]);}
+}
+
+function lesson(i){
+  mode='lesson'; setTop(true);
+  var t=cur(),L=CONTENT[t].lesson,c=L[i];
+  var blocks=c.blocks.map(function(b){
+    return '<div class="block"><p class="term">'+b.term+'</p><p class="rule">'+b.rule+'</p>'+
+      '<div class="ex">'+b.sent+'</div>'+
+      (b.chips?'<div class="chips">'+b.chips.map(function(x){return '<span class="chip">'+x+'</span>';}).join('')+'</div>':'')+
+      (b.tip?'<p class="tip">'+b.tip+'</p>':'')+'</div>';
+  }).join('');
+  var dots=L.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join('');
+  var last=i===L.length-1;
+  main.innerHTML='<div class="pop"><p class="ask" style="margin-bottom:2px">Thème '+(t+1)+', leçon '+(i+1)+' sur '+L.length+'</p>'+
+    '<h1>'+c.title+'</h1><div class="card" style="margin-top:14px">'+blocks+'</div>'+
+    '<div class="dots" aria-hidden="true">'+dots+'</div>'+
+    '<div class="navrow"><button class="btn ghost" id="l-back">'+(i===0?'Accueil':'Retour')+'</button>'+
+    '<button class="btn primary" id="l-next">'+(last?'Passer aux questions':'Suivant')+'</button></div></div>';
+  window.scrollTo(0,0);
+  document.getElementById('l-back').onclick=function(){if(i===0)home();else lesson(i-1);};
+  document.getElementById('l-next').onclick=function(){
+    if(last){state.seen[t]=true;save();startQuiz();}else lesson(i+1);
+  };
+}
+
+function startQuiz(){
+  var t=cur(),Q=CONTENT[t].questions,k=kn(t);
+  var idx=Q.map(function(_,i){return i;});
+  shuffle(idx);
+  idx.sort(function(a,b){return (k.indexOf(a)>-1?1:0)-(k.indexOf(b)>-1?1:0);});
+  S={theme:t,queue:idx.slice(0,TOTAL),done:0,first:0,streak:0,pts:0,retried:{},answered:false,opts:[]};
+  showQuestion();
+}
+
+function showQuestion(){
+  if(!S.queue.length){finish();return;}
+  mode='quiz'; setTop(false);
+  var qi=S.queue[0],q=CONTENT[S.theme].questions[qi];
+  S.answered=false;
+  S.opts=q.fixed?q.opts.slice():shuffle(q.opts.slice());
+  var num=Math.min(S.done+1,TOTAL);
+  main.innerHTML=
+   '<div class="pop">'+
+   '<div class="qtop"><button class="x" id="q-quit" aria-label="Quitter la séance">✕</button>'+
+   '<div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="'+TOTAL+'" aria-valuenow="'+S.done+'"><i style="width:'+(S.done/TOTAL*100)+'%"></i></div></div>'+
+   '<div class="meta"><span>Question '+num+' sur '+TOTAL+'</span><span>Série <b id="q-streak">'+S.streak+'</b></span></div>'+
+   '<p class="ask">'+askText(q)+'</p>'+
+   '<p class="sentence" id="q-sent"></p>'+
+   '<div class="opts" id="q-opts"></div><div id="q-fb" aria-live="polite"></div></div>';
+  fillStem(document.getElementById('q-sent'),q);
+  var box=document.getElementById('q-opts');
+  S.opts.forEach(function(o,i){
+    var b=document.createElement('button');b.className='opt';b.type='button';
+    var k=document.createElement('span');k.className='k';k.textContent=String(i+1);
+    var tx=document.createElement('span');tx.textContent=o;
+    b.appendChild(k);b.appendChild(tx);
+    b.onclick=function(){pick(i);};
+    box.appendChild(b);
+  });
+  document.getElementById('q-quit').onclick=home;
+  window.scrollTo(0,0);
+}
+
+function pick(i){
+  if(S.answered)return; S.answered=true;
+  var qi=S.queue[0],q=CONTENT[S.theme].questions[qi],chosen=S.opts[i],ok=chosen===q.ans,retry=!!S.retried[qi];
+  var btns=document.getElementById('q-opts').children;
+  for(var j=0;j<btns.length;j++){
+    btns[j].disabled=true;
+    var kk=btns[j].firstChild;
+    if(S.opts[j]===q.ans){btns[j].classList.add('good');kk.textContent='✓';}
+    else if(j===i){btns[j].classList.add('bad');kk.textContent='✕';}
+    else{btns[j].classList.add('dim');}
+  }
+  var gain=0,known=kn(S.theme);
+  S.queue.shift();
+  var pos=known.indexOf(qi);
+  if(ok){
+    S.streak++; S.done++;
+    if(!retry){
+      S.first++; gain=10+(S.streak>=3?5:0); S.pts+=gain; state.points+=gain;
+      if(pos<0)known.push(qi);
+    }
+  }else{
+    S.streak=0;
+    if(!retry){S.retried[qi]=1;S.queue.push(qi);if(pos>-1)known.splice(pos,1);}
+    else{S.done++;}
+  }
+  save();
+  var fb=document.getElementById('q-fb');
+  var more=S.queue.length>0;
+  fb.innerHTML='<div class="fb '+(ok?'good':'bad')+' pop"><h2><span>'+(ok?'Bonne réponse':'Pas tout à fait')+'</span>'+(gain?'<span>+'+gain+'</span>':'')+'</h2>'+
+    '<p>'+(ok?'':'La bonne réponse : <strong>'+q.ans+'</strong>. ')+q.why+'</p>'+
+    (!ok&&!retry?'<p class="tip" style="color:inherit;opacity:.85">Cette question reviendra à la fin de la séance.</p>':'')+
+    '<button class="btn primary" id="q-next">'+(more?'Continuer':'Voir mon résultat')+'</button></div>';
+  document.getElementById('q-streak').textContent=S.streak;
+  var pb=document.querySelector('.bar[role=progressbar]');
+  pb.setAttribute('aria-valuenow',S.done);pb.firstChild.style.width=(S.done/TOTAL*100)+'%';
+  var nx=document.getElementById('q-next');
+  nx.onclick=showQuestion;
+  nx.focus();
+}
+
+function finish(){
+  mode='result';
+  state.sessions++;
+  touchDay();
+  save(); sync(); setTop(true);
+  var msg=S.first>=8?'Très solide. Tu maîtrises bien ce thème.':
+          S.first>=5?'Bon travail. Les erreurs sont expliquées, relis-les à la prochaine séance.':
+          'Tu progresses. Relis la leçon, puis refais une séance.';
+  var known=kn(S.theme).length,total=CONTENT[S.theme].questions.length,pct=Math.round(known/total*100);
+  main.innerHTML='<div class="pop center">'+
+   '<p class="ask" style="margin-top:10px">Séance terminée</p>'+
+   '<div class="score">'+S.first+' / '+TOTAL+'</div>'+
+   '<p class="sub" style="margin-top:6px">réussies du premier coup, +'+S.pts+' points</p>'+
+   '<div class="card stack" style="text-align:left"><p style="margin:0">'+msg+'</p>'+
+   '<div><div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="meta" style="margin-bottom:0"><span>Thème '+(S.theme+1)+'</span><span>'+known+' sur '+total+' maîtrisées</span></div></div></div>'+
+   '<div class="stack" style="margin-top:16px"><button class="btn primary" id="r-again">Une autre séance</button>'+
+   '<button class="btn ghost" id="r-lesson">Relire la leçon</button><button class="btn ghost" id="r-home">Accueil</button></div></div>';
+  window.scrollTo(0,0);
+  document.getElementById('r-again').onclick=startQuiz;
+  document.getElementById('r-lesson').onclick=function(){lesson(0);};
+  document.getElementById('r-home').onclick=home;
+}
+
+/* ---------- Examen simulé ---------- */
+var LET=['A','B','C','D'];
+function examQ(e,n){var r=e.q[n];return CONTENT[r[0]].questions[r[1]];}
+
+function buildExam(){
+  var prev={};(state.prevKeys||[]).forEach(function(k){prev[k]=1;});
+  var qs=[];
+  EXAM_PLAN.forEach(function(p){
+    var t=p[0],w=p[1],all=CONTENT[t].questions.map(function(_,i){return i;});
+    var fresh=shuffle(all.filter(function(i){return !prev[t+':'+i];}));
+    var old=shuffle(all.filter(function(i){return prev[t+':'+i];}));
+    var pickd=fresh.concat(old).slice(0,w);
+    pickd.forEach(function(i){
+      var q=CONTENT[t].questions[i];
+      qs.push([t,i,q.fixed?q.opts.slice():shuffle(q.opts.slice())]);
+    });
+  });
+  var now=Date.now();
+  return {q:qs,a:qs.map(function(){return -1;}),f:qs.map(function(){return 0;}),start:now,deadline:now+EXAM_MIN*60000,pos:0,done:false};
+}
+
+function examIntro(){
+  stopTick(); mode='examintro'; setTop(true);
+  main.innerHTML='<div class="pop"><h1>Examen simulé</h1>'+
+   '<p class="sub">Il reproduit l’épreuve de grammaire du TENS: même format, même durée, même seuil.</p>'+
+   '<div class="card stack">'+
+   '<p style="margin:0"><strong>'+EXAM_N+' questions</strong> à choix multiple (A, B, C, D), une seule bonne réponse.</p>'+
+   '<p style="margin:0"><strong>'+EXAM_MIN+' minutes.</strong> Le chronomètre ne s’arrête pas, même si tu quittes l’écran.</p>'+
+   '<p style="margin:0"><strong>Réussite: '+EXAM_PASS+' sur '+EXAM_N+'</strong> (60 %).</p>'+
+   '<p style="margin:0">Pas de réponse montrée pendant l’examen. Tu peux sauter une question, la marquer et y revenir.</p>'+
+   '<p style="margin:0">Une mauvaise réponse ne retire pas de point. Mieux vaut répondre à tout.</p>'+
+   '<button class="btn primary" id="e-go">Commencer l’examen</button><button class="btn ghost" id="e-back">Plus tard</button></div></div>';
+  window.scrollTo(0,0);
+  document.getElementById('e-go').onclick=function(){state.exam=buildExam();save();examQuestion(0);};
+  document.getElementById('e-back').onclick=home;
+}
+
+function remaining(){return (state.exam.deadline-Date.now())/1000;}
+function updTimer(){
+  if(!state.exam||state.exam.done){stopTick();return;}
+  var r=remaining();
+  if(r<=0){stopTick();gradeExam(true);return;}
+  var el=document.getElementById('ex-time');
+  if(el){el.textContent=fmtTime(r);el.className='timer'+(r<600?' low':'');}
+}
+function startTick(){stopTick();tick=setInterval(updTimer,1000);}
+function checkExpired(){
+  if(state.exam&&!state.exam.done&&Date.now()>=state.exam.deadline){gradeExam(true,true);}
+}
+
+function examQuestion(n){
+  var e=state.exam; if(!e||e.done){home();return;}
+  if(remaining()<=0){gradeExam(true);return;}
+  n=Math.max(0,Math.min(EXAM_N-1,n)); e.pos=n; save();
+  mode='exam'; setTop(false);
+  var q=examQ(e,n),opts=e.q[n][2];
+  var answered=e.a.filter(function(x){return x>-1;}).length;
+  main.innerHTML='<div class="pop">'+
+   '<div class="qtop"><button class="x" id="x-quit" aria-label="Quitter l’examen (le chronomètre continue)">✕</button>'+
+   '<div class="bar" role="progressbar" aria-label="Questions répondues" aria-valuemin="0" aria-valuemax="'+EXAM_N+'" aria-valuenow="'+answered+'"><i style="width:'+(answered/EXAM_N*100)+'%"></i></div>'+
+   '<span class="timer" id="ex-time" role="timer" aria-label="Temps restant">'+fmtTime(remaining())+'</span></div>'+
+   '<div class="meta"><span>Question '+(n+1)+' sur '+EXAM_N+'</span><span>'+answered+' répondue'+(answered>1?'s':'')+'</span></div>'+
+   '<p class="ask">'+askText(q)+'</p><p class="sentence" id="x-sent"></p>'+
+   '<div class="opts" id="x-opts"></div>'+
+   '<div class="exrow"><button class="flag'+(e.f[n]?' on':'')+'" id="x-flag" aria-pressed="'+(e.f[n]?'true':'false')+'">'+(e.f[n]?'⚑ Marquée':'⚑ Marquer')+'</button>'+
+   '<button class="btn ghost" id="x-grid">Toutes les questions</button></div>'+
+   '<div class="exrow"><button class="btn ghost" id="x-prev"'+(n===0?' disabled':'')+'>Précédente</button>'+
+   '<button class="btn primary" id="x-next">'+(n===EXAM_N-1?'Terminer':'Suivante')+'</button></div></div>';
+  fillStem(document.getElementById('x-sent'),q);
+  var box=document.getElementById('x-opts');
+  opts.forEach(function(o,i){
+    var b=document.createElement('button');b.type='button';b.className='opt'+(e.a[n]===i?' sel':'');
+    b.setAttribute('aria-pressed',e.a[n]===i?'true':'false');
+    var k=document.createElement('span');k.className='k';k.textContent=LET[i];
+    var tx=document.createElement('span');tx.textContent=o;
+    b.appendChild(k);b.appendChild(tx);
+    b.onclick=function(){e.a[n]=(e.a[n]===i?-1:i);save();examQuestion(n);};
+    box.appendChild(b);
+  });
+  document.getElementById('x-flag').onclick=function(){e.f[n]=e.f[n]?0:1;save();examQuestion(n);};
+  document.getElementById('x-grid').onclick=examGrid;
+  document.getElementById('x-prev').onclick=function(){examQuestion(n-1);};
+  document.getElementById('x-next').onclick=function(){if(n===EXAM_N-1)examGrid();else examQuestion(n+1);};
+  document.getElementById('x-quit').onclick=home;
+  window.scrollTo(0,0);
+  startTick();
+}
+
+function examGrid(confirmMode){
+  var e=state.exam; if(!e||e.done){home();return;}
+  if(remaining()<=0){gradeExam(true);return;}
+  mode='examgrid'; setTop(false);
+  var un=e.a.filter(function(x){return x<0;}).length,fl=e.f.filter(function(x){return x;}).length;
+  var cells=e.a.map(function(a,i){return '<button class="gcell'+(a>-1?' ans':'')+(e.f[i]?' fl':'')+(i===e.pos?' cur':'')+'" data-n="'+i+'" aria-label="Question '+(i+1)+(a>-1?', répondue':', sans réponse')+(e.f[i]?', marquée':'')+'">'+(i+1)+'</button>';}).join('');
+  main.innerHTML='<div class="pop"><div class="qtop"><h1 style="margin:0;flex:1">Mes réponses</h1><span class="timer" id="ex-time" role="timer" aria-label="Temps restant">'+fmtTime(remaining())+'</span></div>'+
+   '<p class="sub" style="margin-top:6px">'+(EXAM_N-un)+' répondues, '+un+' sans réponse'+(fl?', '+fl+' marquée'+(fl>1?'s':''):'')+'. Touche un numéro pour y aller.</p>'+
+   '<div class="grid" id="x-cells">'+cells+'</div>'+
+   (confirmMode===true?'<div class="warn" role="alertdialog" aria-label="Confirmer la remise"><strong>Remettre l’examen?</strong><p style="margin:0">'+(un?'Il reste '+un+' question'+(un>1?'s':'')+' sans réponse. ':'')+'Après la remise, tu ne peux plus changer tes réponses.</p>'+
+     '<button class="btn primary" id="x-yes">Oui, remettre l’examen</button><button class="btn ghost" id="x-no">Non, continuer</button></div>'
+   :'<div class="stack"><button class="btn ghost" id="x-back">Retourner à la question '+(e.pos+1)+'</button><button class="btn primary" id="x-fin">Terminer l’examen</button></div>')+'</div>';
+  var cs=main.querySelectorAll('.gcell');
+  for(var i=0;i<cs.length;i++){(function(c){c.onclick=function(){examQuestion(parseInt(c.getAttribute('data-n'),10));};})(cs[i]);}
+  var g=function(id){return document.getElementById(id);};
+  if(g('x-back'))g('x-back').onclick=function(){examQuestion(e.pos);};
+  if(g('x-fin'))g('x-fin').onclick=function(){examGrid(true);};
+  if(g('x-yes'))g('x-yes').onclick=function(){gradeExam(false);};
+  if(g('x-no'))g('x-no').onclick=function(){examGrid(false);};
+  window.scrollTo(0,0);
+  startTick();
+}
+
+function gradeExam(timeout,silent){
+  var e=state.exam; if(!e||e.done)return;
+  stopTick(); e.done=true;
+  var end=Math.min(Date.now(),e.deadline);
+  var score=0,cat={};
+  THEME_NAMES.forEach(function(_,t){cat[t]=[0,0];});
+  e.q.forEach(function(r,n){
+    var q=CONTENT[r[0]].questions[r[1]],ok=e.a[n]>-1&&r[2][e.a[n]]===q.ans;
+    cat[r[0]][1]++; if(ok){score++;cat[r[0]][0]++;}
+  });
+  var res={q:e.q,a:e.a,f:e.f,score:score,total:EXAM_N,secs:Math.round((end-e.start)/1000),timeout:!!timeout,cat:cat,date:dayStr(new Date(end))};
+  state.lastExam=res;
+  state.prevKeys=e.q.map(function(r){return r[0]+':'+r[1];});
+  state.exams.push({date:res.date,score:score,secs:res.secs});
+  if(state.exams.length>20)state.exams=state.exams.slice(-20);
+  state.points+=score; state.exam=null;
+  touchDay(); save(); sync();
+  if(!silent)examResult(res);
+}
+
+function examResult(res){
+  stopTick(); mode='examresult'; setTop(true);
+  var pass=res.score>=EXAM_PASS,pct=Math.round(res.score/res.total*100);
+  var weakT=-1,weakR=2;
+  var rows=Object.keys(res.cat).map(function(k){
+    var c=res.cat[k]; if(!c[1])return '';
+    var r=c[0]/c[1]; if(r<weakR){weakR=r;weakT=parseInt(k,10);}
+    return '<div class="catrow"><span>'+THEME_NAMES[k]+'</span><b>'+c[0]+' / '+c[1]+'</b><div class="bar" aria-hidden="true"><i style="width:'+(r*100)+'%"></i></div></div>';
+  }).join('');
+  var msg=pass?'Tu as atteint le seuil de réussite. Continue de pratiquer les thèmes les plus faibles pour te donner de la marge.':
+    'Tu n’as pas encore atteint le seuil, c’est normal pour un premier essai. Revois les erreurs dans la correction, puis pratique le thème le plus faible.';
+  main.innerHTML='<div class="pop center"><p class="ask" style="margin-top:10px">Examen simulé terminé'+(res.timeout?' (temps écoulé)':'')+'</p>'+
+   '<div class="score">'+res.score+' / '+res.total+'</div>'+
+   '<p class="sub" style="margin:6px 0 0">'+pct+' % · temps utilisé '+fmtTime(res.secs)+'</p>'+
+   '<span class="verdict '+(pass?'pass':'fail')+'">'+(pass?'Réussi (seuil '+EXAM_PASS+' sur '+res.total+')':'Seuil non atteint ('+EXAM_PASS+' sur '+res.total+' requis)')+'</span>'+
+   '<div class="card" style="text-align:left"><p style="margin:0 0 6px">'+msg+'</p><h2 class="sec" style="margin-top:12px">Par thème</h2>'+rows+'</div>'+
+   '<div class="stack" style="margin-top:16px"><button class="btn primary" id="s-corr">Voir la correction</button>'+
+   (weakT>-1&&weakR<1?'<button class="btn ghost" id="s-weak">Pratiquer: '+THEME_NAMES[weakT]+'</button>':'')+
+   '<button class="btn ghost" id="s-again">Refaire un examen</button><button class="btn ghost" id="s-home">Accueil</button></div></div>';
+  window.scrollTo(0,0);
+  var g=function(id){return document.getElementById(id);};
+  g('s-corr').onclick=function(){correction(res,false,false);};
+  if(g('s-weak'))g('s-weak').onclick=function(){state.theme=weakT;save();startQuiz();};
+  g('s-again').onclick=examIntro;
+  g('s-home').onclick=home;
+}
+
+function correction(res,onlyErrors,fromHome){
+  stopTick(); mode='correction'; setTop(true);
+  var items=res.q.map(function(r,n){
+    var q=CONTENT[r[0]].questions[r[1]],a=res.a[n],ok=a>-1&&r[2][a]===q.ans;
+    if(onlyErrors&&ok)return '';
+    var li=r[2].map(function(o,i){
+      var cls=o===q.ans?' good':(i===a?' bad':' dim');
+      return '<div class="opt'+cls+'" style="cursor:default"><span class="k">'+LET[i]+'</span><span>'+esc(o)+'</span></div>';
+    }).join('');
+    return '<div class="corr '+(ok?'ok':'ko')+'"><p class="ask" style="margin:0">Question '+(n+1)+' · '+THEME_NAMES[r[0]]+' · '+(ok?'bonne réponse':(a<0?'sans réponse':'erreur'))+'</p>'+
+      '<p class="ask" style="margin:0">'+esc(askText(q))+'</p>'+stemHTML(q)+'<div class="opts" style="gap:6px">'+li+'</div>'+
+      '<p><strong>'+(ok?'Pourquoi:':'La bonne réponse: '+esc(q.ans)+'.')+'</strong> '+esc(q.why)+'</p></div>';
+  }).join('');
+  var wrong=res.q.filter(function(r,n){return !(res.a[n]>-1&&r[2][res.a[n]]===CONTENT[r[0]].questions[r[1]].ans);}).length;
+  main.innerHTML='<div class="pop"><h1>Correction</h1><p class="sub">'+res.score+' / '+res.total+' · '+wrong+' à revoir</p>'+
+   '<div class="tabs"><button class="btn '+(onlyErrors?'ghost':'primary')+'" id="c-all">Toutes</button><button class="btn '+(onlyErrors?'primary':'ghost')+'" id="c-err">Erreurs seulement</button></div>'+
+   (items||'<p class="sub">Aucune erreur. Bravo!</p>')+
+   '<div class="stack" style="margin-top:16px"><button class="btn primary" id="c-back">'+(fromHome?'Accueil':'Retour au résultat')+'</button></div></div>';
+  window.scrollTo(0,0);
+  document.getElementById('c-all').onclick=function(){correction(res,false,fromHome);};
+  document.getElementById('c-err').onclick=function(){correction(res,true,fromHome);};
+  document.getElementById('c-back').onclick=function(){if(fromHome)home();else examResult(res);};
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function stemHTML(q){
+  if(q.kind==='n')return '<p class="sentence">'+esc(q.b)+'<span class="t">'+esc(q.w)+'</span>'+esc(q.a)+'</p>';
+  return q.sent?'<p class="sentence">'+esc(q.sent)+'</p>':'';
+}
+
+document.addEventListener('keydown',function(e){
+  var n=parseInt(e.key,10);
+  if(mode==='quiz'&&S&&!S.answered){
+    if(n>=1&&n<=S.opts.length){e.preventDefault();pick(n-1);}
+    return;
+  }
+  if(mode==='exam'&&state.exam){
+    var L=({a:0,b:1,c:2,d:3})[String(e.key).toLowerCase()];
+    var i=(n>=1&&n<=4)?n-1:L;
+    if(i!==undefined){var p=state.exam.pos;state.exam.a[p]=(state.exam.a[p]===i?-1:i);save();examQuestion(p);return;}
+    if(e.key==='ArrowRight'){examQuestion(state.exam.pos+1);}
+    if(e.key==='ArrowLeft'){examQuestion(state.exam.pos-1);}
+  }
+});
+
+load();
+sync();
+home();
+})();
+</script>
+
+</body></html>
